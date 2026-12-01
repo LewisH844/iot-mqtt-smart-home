@@ -19,8 +19,9 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
+      # 3.9 已从新版 ubuntu-latest 镜像（Ubuntu 26.04）移除，改用 3.11 / 3.13
       matrix:
-        python: ["3.9", "3.11"]
+        python: ["3.11", "3.13"]
 
     steps:
       - uses: actions/checkout@v4
@@ -60,12 +61,9 @@ jobs:
           python-version: "3.11"
 
       # Layout (every firmware module keeps its sources) + Markdown relative links
-      - name: check_repo.py
+      # + every firmware .c/.h must still be UTF-8 (the GBK originals stay outside the repo)
+      - name: repository layout, links and firmware encoding
         run: python tools/check_repo.py
-
-      # Guard: firmware sources must stay UTF-8 in the repo (GBK originals stay outside)
-      - name: firmware sources are UTF-8
-        run: python tools/check_repo.py --quiet
 
       # Diagrams are hand-written SVG: a stray '&' or unclosed tag breaks GitHub rendering
       - name: SVG diagrams are well-formed
