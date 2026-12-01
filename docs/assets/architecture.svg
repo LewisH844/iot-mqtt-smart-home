@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="880" viewBox="0 0 1240 880" role="img" aria-labelledby="title desc">
+  <title id="title">IoT smart-home system architecture</title>
+  <desc id="desc">A Qt 5 dashboard and five STM32G030 nodes connected through an MQTT broker, with ESP8266 AT-command uplink and downlink topics.</desc>
+
+  <defs>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#fb923c"/>
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b949e"/>
+    </marker>
+    <style>
+      .h1   { font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 26px; font-weight: 700; fill: #e6edf3; }
+      .sub  { font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; fill: #8b949e; }
+      .cap  { font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1.6px; fill: #22d3ee; }
+      .cap-p{ font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1.6px; fill: #a78bfa; }
+      .box-t{ font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #e6edf3; }
+      .box-s{ font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12px; fill: #8b949e; }
+      .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; fill: #7ee787; }
+      .node-t{ font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #e6edf3; }
+      .node-s{ font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 10.5px; fill: #8b949e; }
+      .leg   { font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12px; fill: #c9d1d9; }
+    </style>
+  </defs>
+
+  <rect width="1240" height="880" fill="#0d1117"/>
+  <rect x="0.5" y="0.5" width="1239" height="879" fill="none" stroke="#21262d"/>
+
+  <text class="h1" x="48" y="60">IoT Smart-Home · Factory Environment Monitor</text>
+  <text class="sub" x="48" y="88">MQTT-based telemetry &amp; control: one Qt 5 desktop host + five STM32G030 sensor/actuator nodes</text>
+
+  <!-- ================= HOST ================= -->
+  <rect x="48" y="126" width="304" height="196" rx="14" fill="#111827" stroke="#22d3ee" stroke-width="1.5"/>
+  <text class="cap" x="72" y="158">HOST · WINDOWS / LINUX</text>
+  <text class="box-t" x="72" y="188">Qt 5.14.2 Dashboard</text>
+  <text class="box-s" x="72" y="210">QuantumMqtt / QMqttClient · QtCharts</text>
+  <text class="box-s" x="72" y="232">· temp &amp; humidity line chart (twin axis)</text>
+  <text class="box-s" x="72" y="252">· light intensity line chart</text>
+  <text class="box-s" x="72" y="272">· threshold alarm → auto BEEP ON/OFF</text>
+  <text class="box-s" x="72" y="292">· 12 control buttons, QoS spinbox</text>
+
+  <!-- ================= BROKER ================= -->
+  <rect x="468" y="126" width="304" height="196" rx="14" fill="#111827" stroke="#a78bfa" stroke-width="1.5"/>
+  <text class="cap-p" x="492" y="158">BROKER</text>
+  <text class="box-t" x="492" y="188">EMQX / Mosquitto</text>
+  <text class="box-s mono" x="492" y="210">tcp://&lt;server-ip&gt;:1883</text>
+  <text class="box-s" x="492" y="232">auth: admin / ****** (demo only)</text>
+  <text class="box-s" x="492" y="262">uplink   · nodes publish telemetry</text>
+  <text class="box-s" x="492" y="282">downlink · nodes subscribe commands</text>
+
+  <!-- ================= TOPIC MAP ================= -->
+  <rect x="888" y="126" width="304" height="196" rx="14" fill="#111827" stroke="#30363d" stroke-width="1.5"/>
+  <text class="cap" x="912" y="158" style="fill:#7ee787">TOPIC MAP</text>
+  <text class="box-s mono" x="912" y="186">"topic"      ← telemetry</text>
+  <text class="box-s mono" x="912" y="208">"TopicRecv"  → commands</text>
+  <text class="box-s" x="912" y="236">QoS 1 on both directions</text>
+  <text class="box-s" x="912" y="258">retain = false</text>
+  <text class="box-s" x="912" y="286">Topic names are #defined in</text>
+  <text class="box-s mono" x="912" y="304" style="font-size:11px;fill:#8b949e">firmware/*/Inc/esp8266.h</text>
+
+  <!-- host <-> broker -->
+  <line x1="352" y1="224" x2="462" y2="224" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrow-cyan)"/>
+  <line x1="462" y1="248" x2="352" y2="248" stroke="#fb923c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-orange)"/>
+  <text class="leg" x="356" y="214">publish</text>
+  <text class="leg" x="356" y="272">subscribe</text>
+
+  <!-- broker -> LAN -->
+  <text class="leg" x="600" y="352" text-anchor="middle">Wi-Fi / LAN</text>
+  <line x1="620" y1="322" x2="620" y2="430" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrow-cyan)"/>
+
+  <!-- ================= BUS ================= -->
+  <text class="leg" x="48" y="424" style="fill:#8b949e">MQTT over TCP · one broker, many nodes</text>
+  <line x1="120" y1="440" x2="1150" y2="440" stroke="#30363d" stroke-width="3"/>
+  <line x1="620" y1="430" x2="620" y2="440" stroke="#22d3ee" stroke-width="2"/>
+
+  <!-- ================= NODES ================= -->
+  <!-- node 1 -->
+  <line x1="144" y1="440" x2="144" y2="536" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="40" y="536" width="208" height="196" rx="12" fill="#0f172a" stroke="#22d3ee" stroke-width="1.2"/>
+  <text class="node-t" x="60" y="566">Temp / Humidity</text>
+  <text class="node-s" x="60" y="588">STM32G030C8T6 + ESP8266</text>
+  <text class="node-s" x="60" y="606">sensor: DHT11</text>
+  <text class="node-s mono" x="60" y="628" style="font-size:10px;fill:#7ee787">temp,26.30,hum,56.20</text>
+  <text class="node-s" x="60" y="648">every 500 ms · QoS 1</text>
+  <text class="node-s" x="60" y="672">sub: TopicRecv (BEEP)</text>
+  <text class="node-s" x="60" y="692">LCD 1.8" ST7735 status</text>
+  <text class="node-s" x="60" y="712">Dir: firmware/temp-hum</text>
+
+  <!-- node 2 -->
+  <line x1="379" y1="440" x2="379" y2="536" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="275" y="536" width="208" height="196" rx="12" fill="#0f172a" stroke="#fb923c" stroke-width="1.2"/>
+  <text class="node-t" x="295" y="566">Fan Control</text>
+  <text class="node-s" x="295" y="588">STM32G030C8T6 + ESP8266</text>
+  <text class="node-s" x="295" y="606">actuator: PB7 + 3 LEDs</text>
+  <text class="node-s mono" x="295" y="628" style="font-size:10px;fill:#fb923c">FANON / FANOFF</text>
+  <text class="node-s" x="295" y="648">TopicRecv listener</text>
+  <text class="node-s" x="295" y="672">LED1-3 ON/OFF too</text>
+  <text class="node-s" x="295" y="692">LCD status page</text>
+  <text class="node-s" x="295" y="712">Dir: firmware/fan</text>
+
+  <!-- node 3 -->
+  <line x1="614" y1="440" x2="614" y2="536" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="510" y="536" width="208" height="196" rx="12" fill="#0f172a" stroke="#fb923c" stroke-width="1.2"/>
+  <text class="node-t" x="530" y="566">Beeper / Alarm</text>
+  <text class="node-s" x="530" y="588">STM32G030C8T6 + ESP8266</text>
+  <text class="node-s" x="530" y="606">actuator: TIM17 PWM</text>
+  <text class="node-s mono" x="530" y="628" style="font-size:10px;fill:#fb923c">BEEPON / BEEPOFF</text>
+  <text class="node-s" x="530" y="648">auto alarm from host</text>
+  <text class="node-s" x="530" y="672">LED1-3 ON/OFF too</text>
+  <text class="node-s" x="530" y="692">LCD status page</text>
+  <text class="node-s" x="530" y="712">Dir: firmware/beep</text>
+
+  <!-- node 4 -->
+  <line x1="849" y1="440" x2="849" y2="536" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="745" y="536" width="208" height="196" rx="12" fill="#0f172a" stroke="#fb923c" stroke-width="1.2"/>
+  <text class="node-t" x="765" y="566">Door Lock</text>
+  <text class="node-s" x="765" y="588">STM32G030C8T6 + ESP8266</text>
+  <text class="node-s" x="765" y="606">actuator: PB7 relay</text>
+  <text class="node-s mono" x="765" y="628" style="font-size:10px;fill:#fb923c">LOCKON / LOCKOFF</text>
+  <text class="node-s" x="765" y="648">TopicRecv listener</text>
+  <text class="node-s" x="765" y="672">LED1-3 ON/OFF too</text>
+  <text class="node-s" x="765" y="692">LCD status page</text>
+  <text class="node-s" x="765" y="712">Dir: firmware/lock</text>
+
+  <!-- node 5 -->
+  <line x1="1094" y1="440" x2="1094" y2="536" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="995" y="536" width="208" height="196" rx="12" fill="#0f172a" stroke="#22d3ee" stroke-width="1.2"/>
+  <text class="node-t" x="1015" y="566">Light Sensor</text>
+  <text class="node-s" x="1015" y="588">STM32G030C8T6 + ESP8266</text>
+  <text class="node-s" x="1015" y="606">sensor: photoresistor (ADC)</text>
+  <text class="node-s mono" x="1015" y="628" style="font-size:10px;fill:#7ee787">light,862</text>
+  <text class="node-s" x="1015" y="648">every 500 ms · QoS 1</text>
+  <text class="node-s" x="1015" y="672">value = 3300 - ADC(mV)</text>
+  <text class="node-s" x="1015" y="692">LCD status page</text>
+  <text class="node-s" x="1015" y="712">Dir: firmware/light</text>
+
+  <!-- ================= NODE INTERNAL ================= -->
+  <rect x="40" y="756" width="1163" height="86" rx="12" fill="#111827" stroke="#30363d"/>
+  <text class="cap" x="64" y="782" style="fill:#8b949e">EVERY NODE, SAME SHAPE</text>
+  <text class="leg mono" x="64" y="806" style="font-size:12px;fill:#c9d1d9">STM32G030  ── UART2 (AT commands, DMA + IDLE IRQ) ──▶  ESP8266-01S  ── TCP ──▶  broker</text>
+  <text class="leg mono" x="64" y="828" style="font-size:12px;fill:#8b949e">main.c: initWiFi → MQTT connect/subscribe → while(1) { read sensor; sprintf payload; MQTT_SendString(); HAL_Delay(500); }</text>
+
+  <!-- legend -->
+  <line x1="48" y1="864" x2="88" y2="864" stroke="#22d3ee" stroke-width="2"/>
+  <text class="leg" x="96" y="868">uplink publish (QoS 1)</text>
+  <line x1="268" y1="864" x2="308" y2="864" stroke="#fb923c" stroke-width="2" stroke-dasharray="7 5"/>
+  <text class="leg" x="316" y="868">downlink subscribe (QoS 1)</text>
+  <line x1="520" y1="864" x2="560" y2="864" stroke="#30363d" stroke-width="3"/>
+  <text class="leg" x="568" y="868">physical / logical link</text>
+</svg>

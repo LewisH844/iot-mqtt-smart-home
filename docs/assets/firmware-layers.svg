@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="780" viewBox="0 0 1180 780" role="img" aria-labelledby="t3 d3">
+  <title id="t3">Firmware software layers</title>
+  <desc id="d3">Layered view of the STM32G030 firmware: application, protocol services, BSP drivers, STM32 HAL, and hardware.</desc>
+
+  <defs>
+    <marker id="a-up" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="a-down" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#fb923c"/>
+    </marker>
+    <style>
+      .h1  { font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 700; fill: #e6edf3; }
+      .sub { font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; fill: #8b949e; }
+      .lyr { font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #e6edf3; }
+      .file{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; fill: #c9d1d9; }
+      .dim { font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11px; fill: #8b949e; }
+      .tag { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.5px; fill: #7ee787; }
+    </style>
+  </defs>
+
+  <rect width="1180" height="780" fill="#0d1117"/>
+  <rect x="0.5" y="0.5" width="1179" height="779" fill="none" stroke="#21262d"/>
+
+  <text class="h1" x="40" y="56">Firmware layers · every node in one picture</text>
+  <text class="sub" x="40" y="82">Same skeleton for all five projects; only the highlighted application lines differ (sensor read vs. command dispatch).</text>
+
+  <!-- ================= LAYER 1 APPLICATION ================= -->
+  <rect x="120" y="118" width="1020" height="126" rx="10" fill="#111827" stroke="#22d3ee" stroke-width="1.5"/>
+  <text class="lyr" x="142" y="146">Application</text>
+  <text class="dim" x="142" y="164">业务入口：初始化 → while(1) 主循环</text>
+  <text class="file" x="142" y="190">Src/main.c            — 时钟/外设初始化、联 WiFi、订阅 TopicRecv、主循环</text>
+  <text class="file" x="142" y="210">Src/app_system.c      — 设备类型自动识别(ADC 分压)、传感器读取、LCD 刷新</text>
+  <text class="file" x="142" y="230">Src/key.c             — 板载按键处理（页面切换）</text>
+
+  <!-- ================= LAYER 2 PROTOCOL ================= -->
+  <rect x="120" y="262" width="1020" height="126" rx="10" fill="#111827" stroke="#a78bfa" stroke-width="1.5"/>
+  <text class="lyr" x="142" y="290">Protocol / Service</text>
+  <text class="dim" x="142" y="308">协议层：AT 指令、MQTT 会话、二进制帧编解码</text>
+  <text class="file" x="142" y="334">Src/esp8266.c         — MQTT 客户端封装：MQTTUSERCFG / MQTTCONN / MQTTSUB / MQTTPUB</text>
+  <text class="file" x="142" y="354">Src/bsp_esp8266.c     — AT 状态机：ESP_IDIE → ESP_SEND → ESP_WAIT → ESP_ACCESS</text>
+  <text class="file" x="142" y="374">Src/fs_protocol.c     — FS-21 组包 packet_data() / 解包 analysis_Packet()</text>
+
+  <!-- ================= LAYER 3 BSP ================= -->
+  <rect x="120" y="406" width="1020" height="150" rx="10" fill="#111827" stroke="#30363d" stroke-width="1.5"/>
+  <text class="lyr" x="142" y="434">BSP · board support package</text>
+  <text class="dim" x="142" y="452">外设驱动：与具体传感器/屏幕绑定，不含业务</text>
+  <text class="file" x="142" y="478">bsp_lcd.c + bsp_font_lcd.h  — ST7735 屏驱动 + GBK16 字库（33 KB 点阵）</text>
+  <text class="file" x="142" y="498">dht11.c（单总线温湿度 + us 级延时）  |  bsp_P9813.c（RGB 灯珠）</text>
+  <text class="file" x="142" y="518">bsp_beep.c · bsp_ultrasonic.c · bsp_delay.c · bsp_softwareTimer.c</text>
+  <text class="file" x="142" y="538">adc.c · tim.c · usart.c · gpio.c · dma.c  — CubeMX 生成的 HAL 外设初始化</text>
+
+  <!-- ================= LAYER 4 HAL ================= -->
+  <rect x="160" y="574" width="940" height="76" rx="10" fill="#0f172a" stroke="#30363d" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text class="lyr" x="182" y="602" style="fill:#8b949e">STM32G0 HAL + CMSIS</text>
+  <text class="dim" x="182" y="622">由 STM32CubeMX 生成，位于 Drivers/ —— 体积 58 MB，未纳入本仓库，请用 .ioc 重新生成</text>
+  <text class="tag" x="182" y="640">firmware/&lt;module&gt;/STM32G030.ioc → Project Manager → Generate Code</text>
+
+  <!-- ================= LAYER 5 HW ================= -->
+  <rect x="200" y="668" width="860" height="76" rx="10" fill="#0b1220" stroke="#22d3ee" stroke-width="1.5"/>
+  <text class="lyr" x="222" y="696">Hardware</text>
+  <text class="dim" x="222" y="716">STM32G030C8T6 · ESP8266-01S · DHT11 · 光敏电阻(ADC) · 1.8" ST7735 · LED×3 · 继电器/TIM17 蜂鸣器</text>
+  <text class="tag" x="222" y="734">3.3 V logic — ESP8266 AT firmware (AT+MQTTxxx) required</text>
+
+  <!-- ================= SIDE RAIL ================= -->
+  <line x1="72" y1="700" x2="72" y2="140" stroke="#22d3ee" stroke-width="2" marker-end="url(#a-up)"/>
+  <text class="dim" x="58" y="360" transform="rotate(-90 58 360)" text-anchor="middle" style="fill:#22d3ee">data up: sensor → payload → AT+MQTTPUB</text>
+  <line x1="96" y1="140" x2="96" y2="700" stroke="#fb923c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a-down)"/>
+  <text class="dim" x="108" y="360" transform="rotate(-90 108 360)" text-anchor="middle" style="fill:#fb923c">cmd down: TopicRecv → strstr → GPIO/PWM</text>
+</svg>
