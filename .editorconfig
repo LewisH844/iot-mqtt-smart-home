@@ -1,0 +1,48 @@
+# EditorConfig: https://editorconfig.org
+# 让 VS Code / CLion / CLion 的编码、缩进尽量跟原有工程保持一致。
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# 固件源码沿用 Keil 的 CRLF，不做二次格式化，避免产生无意义的整文件 diff
+[*.{c,h}]
+end_of_line = crlf
+indent_style = space
+indent_size = 2
+trim_trailing_whitespace = false
+
+[*.{s,S}]
+end_of_line = crlf
+indent_style = tab
+trim_trailing_whitespace = false
+
+[*.{cpp,hpp}]
+end_of_line = crlf
+indent_style = space
+indent_size = 4
+
+[*.{ui,qrc}]
+end_of_line = lf
+indent_style = space
+indent_size = 4
+trim_trailing_whitespace = false
+
+[*.{md,yml,yaml,json,py,ps1}]
+end_of_line = lf
+indent_style = space
+indent_size = 2
+
+[*.py]
+indent_size = 4
+
+[*.{uvprojx,uvoptx,ioc}]
+end_of_line = crlf
+insert_final_newline = false
+trim_trailing_whitespace = false
+
+[*.md]
+trim_trailing_whitespace = false

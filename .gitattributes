@@ -1,0 +1,44 @@
+# ============================================================
+#  行尾与文本属性
+# ============================================================
+# 默认不做任何行尾转换：固件源码是 Windows(CRLF) + UTF-8 无 BOM，
+# 保持字节原样，避免"克隆下来跟作者本地不一样"。
+* -text
+
+# 文档、配置这类文本文件仍按 LF 归一化，方便在 Linux / macOS 上编辑。
+*.md        text eol=lf
+*.yml       text eol=lf
+*.yaml      text eol=lf
+*.json      text eol=lf
+*.svg       text eol=lf
+*.gitignore text eol=lf
+*.gitattributes text eol=lf
+*.editorconfig  text eol=lf
+*.qss       text eol=lf
+*.qrc       text eol=lf
+*.py        text eol=lf
+*.pro       text eol=lf
+
+# PowerShell 脚本带 UTF-8 BOM，才能在 Windows PowerShell 5.1 下正确解析中文
+*.ps1       text eol=crlf
+
+# 二进制
+*.png       binary
+*.jpg       binary
+*.jpeg      binary
+*.gif       binary
+*.ico       binary
+*.pdf       binary
+*.xlsx      binary
+*.zip       binary
+
+# Keil / CubeMX 工程文件：保留原样
+*.uvprojx   -text
+*.uvoptx    -text
+*.ioc       -text
+.mxproject  -text
+
+# ============================================================
+#  GitHub Linguist：文档不参与语言统计
+# ============================================================
+docs/**           linguist-documentation

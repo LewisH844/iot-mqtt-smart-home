@@ -1,0 +1,76 @@
+# ============================================================
+#  固件（Keil MDK / STM32CubeMX）
+# ============================================================
+# Keil 编译中间产物：MDK-ARM/STM32G030/ 下全是 .o/.crf/.d/.axf/.map
+firmware/*/MDK-ARM/STM32G030/
+firmware/*/MDK-ARM/bin/
+*.o
+*.crf
+*.d
+*.dep
+*.axf
+*.elf
+*.hex
+*.bin
+*.map
+*.lst
+*.htm
+*.lnp
+*.sct
+JLinkLog.txt
+JLinkSettings.ini
+
+# Keil 的窗口布局文件：每台机器一份，不应入库
+*.uvguix.*
+*.uvopt.bak
+*.uvproj.bak
+*.uvprojx.bak
+
+# STM32CubeMX 的备份文件
+*.mxproject.bak
+
+# 说明：Drivers/ 目录（CMSIS + HAL 驱动，单工程约 58 MB）未入库，
+#      由 STM32CubeMX 打开 firmware/<module>/STM32G030.ioc 一键重新生成，
+#      详见 docs/build.md。
+
+# ============================================================
+#  Qt / qmake
+# ============================================================
+build-*/
+host/*/release/
+host/*/debug/
+host/*/Makefile
+host/*/Makefile.*
+host/*/.qmake.stash
+host/*/*.pro.user
+host/*/*.pro.user.*
+host/*/ui_*.h
+host/*/moc_*.cpp
+host/*/moc_*.h
+host/*/qrc_*.cpp
+host/*/object_script.*
+*.obj
+*.pdb
+*.ilk
+*.exe
+
+# ============================================================
+#  Python（tools/）
+# ============================================================
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.coverage
+htmlcov/
+
+# ============================================================
+#  编辑器 / 操作系统
+# ============================================================
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+.DS_Store
