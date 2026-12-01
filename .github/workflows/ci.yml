@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: tools & tests (py${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.11"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r tools/requirements.txt
+
+      - name: Unit tests
+        run: python -m pytest tools/tests -q
+
+      - name: FS-21 codec self-test
+        run: python tools/fs21.py selftest
+
+      - name: CLI contract (documented examples must keep working)
+        run: |
+          set -e
+          out=$(python tools/fs21.py encode --addr 0x002B --type 0x54 --battery 99 --payload "T26.3H56.20")
+          echo "$out"
+          echo "$out" | grep -q "21 0B 09 00 57 00 2B 54 63 54 32 36 2E 33 48 35 36 2E 32 30 8E"
+
+  repo:
+    name: repository structure
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # Layout (every firmware module keeps its sources) + Markdown relative links
+      - name: check_repo.py
+        run: python tools/check_repo.py
+
+      # Guard: firmware sources must stay UTF-8 in the repo (GBK originals stay outside)
+      - name: firmware sources are UTF-8
+        run: python tools/check_repo.py --quiet
+
+      # Diagrams are hand-written SVG: a stray '&' or unclosed tag breaks GitHub rendering
+      - name: SVG diagrams are well-formed
+        run: |
+          python - <<'PY'
+          import glob, sys, xml.etree.ElementTree as ET
+          bad = 0
+          for path in sorted(glob.glob("docs/assets/*.svg")):
+              try:
+                  ET.parse(path)
+                  print("ok  ", path)
+              except ET.ParseError as exc:
+                  bad += 1
+                  print("FAIL", path, exc)
+          sys.exit(1 if bad else 0)
+          PY
+
+      # No build artifacts / vendored HAL may sneak back in
+      - name: no unwanted artifacts
+        run: |
+          set -e
+          if git ls-files | grep -E '(^Drivers/|\.uvopt$|\.pro\.user$|\.o$|/Objects/|/Listings/|^__pycache__/)'; then
+            echo "::error::build artifact or vendored HAL tracked in git"
+            exit 1
+          fi
+          echo "clean"

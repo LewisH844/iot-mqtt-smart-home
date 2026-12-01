@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📖 先读文档
+    url: https://github.com/LewisH844/iot-mqtt-smart-home/tree/main/docs
+    about: 架构、协议、构建烧写、硬件引脚都在这里，很多问题文档已经回答了。
+  - name: 🧪 本地跑一遍再提问
+    url: https://github.com/LewisH844/iot-mqtt-smart-home/blob/main/docs/build.md
+    about: 用 tools/mini_broker.py + tools/node_sim.py 就能在没有硬件的情况下复现上位机问题。
+  - name: 🔒 安全漏洞
+    url: https://github.com/LewisH844/iot-mqtt-smart-home/blob/main/SECURITY.md
+    about: 请不要公开提 Issue，按 SECURITY.md 的渠道私下报告。
+  - name: 💬 讨论区
+    url: https://github.com/LewisH844/iot-mqtt-smart-home/discussions
+    about: 想法不成熟、想聊方案、问"该选哪个开发板"，去 Discussions。

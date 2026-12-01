@@ -1,0 +1,97 @@
+name: 🐛 Bug 报告
+description: 上位机、固件、工具或文档的行为与预期不符
+title: "[bug] "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！请尽量把信息填全，尤其是**日志原文**和**复现步骤**——这个项目横跨 Qt 上位机、
+        STM32 固件和一条 MQTT 链路，缺一项就很难定位。
+
+        ⚠️ 安全相关问题请走 [SECURITY.md](../blob/main/SECURITY.md) 的私下渠道，不要在这里公开。
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: 出问题的部分
+      options:
+        - 上位机 (host/qt-mqtt-dashboard)
+        - 固件 · temp-hum
+        - 固件 · light
+        - 固件 · fan
+        - 固件 · beep
+        - 固件 · lock
+        - 工具 (tools/fs21.py、node_sim.py)
+        - 文档 / 图表
+        - 其他
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: 版本 / 提交
+      description: 出问题时的 commit（`git rev-parse --short HEAD`）或 Release 标签
+      placeholder: "e.g. v0.1.0 / 1a2b3c4"
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 实际现象
+      description: 发生了什么？尽量贴串口日志、Qt 调试输出或截图
+      placeholder: |
+        串口输出：
+        ```
+        AT+MQTTCONN=0,"10.231.173.152",1883,1
+        ERROR
+        ```
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期现象
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 编号列出，越具体越好
+      placeholder: |
+        1. 用 mosquitto 启动 Broker
+        2. `python tools/node_sim.py --mode temp --interval 1.5`
+        3. 上位机点 Connect → Subscribe
+        4. 约 10 秒后……
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: 环境
+      description: 操作系统、Qt/Keil 版本、Broker（EMQX/mosquitto + 版本）、硬件底板
+      placeholder: "Windows 10 22H2 · Qt 5.14.2 MinGW64 · EMQX 5.0.26 · STM32G030C8T6 + ESP8266-01S"
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: 其他信息
+      description: 你怀疑的原因、已尝试的修改、相关 Issue 链接
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我搜索过现有 Issue，没有重复
+          required: true
