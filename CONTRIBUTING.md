@@ -23,7 +23,7 @@
 ## 3. 本地自检（提交前必跑）
 
 ```bash
-# 单元测试（56 个用例）
+# 单元测试（88 个用例）
 python -m pytest tools/tests -q
 
 # 仓库结构与 Markdown 链接检查（CI 也跑这个）
